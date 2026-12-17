@@ -46,6 +46,18 @@ def num(s):
     return pd.to_numeric(s, errors="coerce")
 
 
+def parse_price_range(value):
+    """Convertit la plage Binance en deux nombres, sans ajouter de colonne publique."""
+    if pd.isna(value):
+        return (np.nan, np.nan)
+    raw = str(value).replace(",", ".")
+    numbers = re.findall(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?", raw)
+    if len(numbers) != 2:
+        return (np.nan, np.nan)
+    low, high = map(float, numbers)
+    return (low, high) if low <= high else (high, low)
+
+
 # ---------------------------------------------------------------- données de prix
 def wanted_timeframe(trades_per_day):
     if pd.notna(trades_per_day) and trades_per_day >= 48:
@@ -301,8 +313,20 @@ def best_indicators(r, validated=()):
 # ---------------------------------------------------------------- pipeline
 def main():
     cur = pd.read_csv(CURRENT, dtype={"symbol": str})
-    for c in ["strategyId", "gridCount", "priceRangeLow", "priceRangeHigh", "currentPrice", "Trades / J"]:
+    # Le CSV public reste strictement à 27 colonnes : les bornes sont lues depuis priceRange.
+    for c in ["strategyId", "gridCount", "currentPrice", "Trades / J"]:
+        if c not in cur.columns:
+            raise SystemExit(f"Colonne indispensable absente de {CURRENT}: {c}")
         cur[c] = num(cur[c])
+    if {"priceRangeLow", "priceRangeHigh"}.issubset(cur.columns):
+        cur["priceRangeLow"] = num(cur["priceRangeLow"])
+        cur["priceRangeHigh"] = num(cur["priceRangeHigh"])
+    elif "priceRange" in cur.columns:
+        parsed = cur["priceRange"].map(parse_price_range)
+        cur["priceRangeLow"] = parsed.map(lambda pair: pair[0])
+        cur["priceRangeHigh"] = parsed.map(lambda pair: pair[1])
+    else:
+        raise SystemExit(f"Ni bornes de plage ni colonne priceRange disponibles dans {CURRENT}")
     cur["symbol"] = cur["symbol"].astype(str).str.strip()
     cur["tfWanted"] = cur["Trades / J"].map(wanted_timeframe)
 
