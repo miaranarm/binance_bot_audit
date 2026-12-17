@@ -48,15 +48,15 @@ def parse_profit_per_grid_mid(value):
     if pd.isna(value):
         return np.nan
     raw = str(value).replace(",", ".").strip()
-    parts = re.split(r"\\s+-\\s+", raw)
-    number_re = r"[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)"
-    if len(parts) == 1:
-        numbers = re.findall(number_re, parts[0])
-        return float(numbers[0]) if len(numbers) == 1 else np.nan
-    if len(parts) == 2:
-        left, right = (re.findall(number_re, part) for part in parts)
-        if len(left) == 1 and len(right) == 1:
-            return (float(left[0]) + float(right[0])) / 2.0
+    parts = raw.split(" - ")
+    try:
+        values = [float(part.strip().removesuffix("%").strip()) for part in parts]
+    except ValueError:
+        return np.nan
+    if len(values) == 1:
+        return values[0]
+    if len(values) == 2:
+        return (values[0] + values[1]) / 2.0
     return np.nan
 
 
