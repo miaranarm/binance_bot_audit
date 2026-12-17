@@ -273,10 +273,33 @@ def regime_table(obs):
     return pd.DataFrame(rows).round(4)
 
 
+def write_insufficient_outputs(reason):
+    """Publie un état explicite INSUFFICIENT au lieu de faire échouer tout l'audit."""
+    columns = ["feature", "target", "nSlices", "nObs", "icMean", "icT",
+               "lowTercileMedian", "midTercileMedian", "highTercileMedian",
+               "highMinusLow", "signal", "source", "firstSlice", "lastSlice"]
+    rows = [{
+        "feature": feature, "target": target, "nSlices": 0, "nObs": 0,
+        "icMean": np.nan, "icT": np.nan, "lowTercileMedian": np.nan,
+        "midTercileMedian": np.nan, "highTercileMedian": np.nan,
+        "highMinusLow": np.nan, "signal": "INSUFFICIENT",
+        "source": "INSUFFICIENT_HISTORY", "firstSlice": "", "lastSlice": "",
+    } for feature in FEATURES for target in TARGETS]
+    table = pd.DataFrame(rows, columns=columns)
+    OUT_IND.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(OUT_IND, index=False)
+    pd.DataFrame(columns=["regime", "nObs", "nSymbols", "nSlices", "medianPnlPct24h",
+                          "meanPnlPct24hClipped", "winRate", "medianPnlPct24hCalm",
+                          "medianTrades24h", "exitedRangeRate", "tStatVsZero"]).to_csv(OUT_REG, index=False)
+    print(f"Analyse walk-forward indisponible : {reason}. "
+          f"{OUT_IND} publié avec {len(table)} lignes INSUFFICIENT ; règles seules conservées.")
+
+
 def main():
     index = snapshot_index()
     if len(index) < 4:
-        raise SystemExit("Historique insuffisant")
+        write_insufficient_outputs(f"{len(index)} instantanés disponibles, 4 requis pour initialiser l'historique")
+        return
     latest = index[-1][0]
     rng = np.random.default_rng(SEED)
 
@@ -295,7 +318,11 @@ def main():
         if s0 is not None and s1 is not None and s0["lo"].notna().any():
             loaded.append((a[0], s0, s1))
     if len(loaded) < 2:
-        raise SystemExit("Pas assez de tranches exploitables")
+        write_insufficient_outputs(
+            f"{len(loaded)} tranche(s) exploitable(s), 2 minimum ; "
+            "l'historique doit encore accumuler des instantanés espacés de 24 h"
+        )
+        return
 
     symbols = sorted(set().union(*[set(s0["symbol"]) for _, s0, _ in loaded]))
     ind, source, n_klines = load_indicators(symbols)
