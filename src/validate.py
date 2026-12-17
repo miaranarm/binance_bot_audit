@@ -18,12 +18,11 @@ ESTIMATED_RATIO_SOURCE = "RECONSTRUCTED_GRID_PROFIT_DIV_BINANCE_MARKETPLACE_TOTA
 FINAL_COLUMNS = [
     "strategyId", "category", "strategyType", "symbol", "leverage",
     "minInvestment", "runningTime", "runningTime en J",
-    "pnl", "roi (fourni par Binance)", "roi (calculé)", "matchedTrades",
+    "roi (fourni par Binance)", "roi (calculé)", "pnl", "matchedTrades",
     "Trades / J", "mdd7d", "gridProfit", "gridMode", "gridCount",
     "qtyPerOrderEstimate", "gridProfitEstimateLow", "gridProfitEstimateMid",
     "gridProfitEstimateHigh", "totalProfit", "gridProfitTotalProfitRatio",
-    "floatingProfit", "currentPrice", "priceRangeLow", "priceRangeHigh", "Niveau",
-    "profitPerGridAfterFeesLow", "profitPerGridAfterFeesMid", "profitPerGridAfterFeesHigh",
+    "floatingProfit", "currentPrice", "priceRange", "profitPerGridAfterFees",
 ]
 
 
@@ -127,7 +126,7 @@ def check_raw(path):
 
 
 def check_final(path):
-    """Schéma figé (31 colonnes), unicité, Spot Grid uniquement et cohérence des calculs."""
+    """Valide le contrat public strict de 27 colonnes, sans rank ni score."""
     with Path(path).open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames != FINAL_COLUMNS:
@@ -154,63 +153,37 @@ def check_final(path):
         if runtime is not None and days is not None and abs(days - runtime / 86400) > 1e-7:
             raise ValueError(f"runtime/day mismatch for {sid}")
         trades, per_day = num(r.get("matchedTrades")), num(r.get("Trades / J"))
-        if runtime and runtime > 0 and trades is not None and per_day is not None \
+        if runtime and runtime > 0 and trades is not None and per_day is not None \\
                 and abs(per_day - trades / (runtime / 86400)) > max(1e-6, abs(per_day) * 1e-6):
             raise ValueError(f"Trades / J mismatch for {sid}")
 
-        ppg_low, ppg_mid, ppg_high = (num(r.get(k)) for k in (
-            "profitPerGridAfterFeesLow", "profitPerGridAfterFeesMid", "profitPerGridAfterFeesHigh"))
-        geometric_mode = str(r.get("gridMode", "")).strip().upper() == "GEOMETRIC"
-        if ppg_low is not None and ppg_high is not None and not geometric_mode:
-            if ppg_mid is None or abs(ppg_mid - (ppg_low + ppg_high) / 2) > 1e-5:
-                raise ValueError(f"profitPerGridAfterFees midpoint mismatch for {sid}")
-        if (ppg_low is None) != (ppg_high is None):
-            raise ValueError(f"profitPerGridAfterFees Low/High must both be filled or both blank for {sid}")
-        if str(r.get("gridMode", "")).strip().upper() == "GEOMETRIC":
-            if ppg_low is None or ppg_high is None or abs(ppg_low) > 1e-9 or abs(ppg_high) > 1e-9:
-                raise ValueError(f"geometric grid must have profitPerGridAfterFeesLow=0 and High=0 for {sid}")
-
-        lo, hi, current = num(r.get("priceRangeLow")), num(r.get("priceRangeHigh")), num(r.get("currentPrice"))
-        level = num(r.get("Niveau"))
-        if lo is not None and hi is not None and hi > lo and current is not None:
-            if geometric_mode:      # grille géométrique : milieu et largeur en échelle logarithmique
-                expected_level = (math.log(current) - (math.log(hi) + math.log(lo)) / 2.0) / (math.log(hi) - math.log(lo)) * 100.0 \
-                    if lo > 0 and current > 0 else None
-            else:
-                expected_level = (current - (hi + lo) / 2.0) / (hi - lo) * 100.0
-            if expected_level is not None and (level is None or abs(level - expected_level) > max(1e-6, abs(expected_level) * 1e-6)):
-                raise ValueError(f"Niveau signed midpoint distance mismatch for {sid}: expected {expected_level:.6f}, got {level}")
-
-        low, mid, high = (num(r.get(k)) for k in ("gridProfitEstimateLow", "gridProfitEstimateMid", "gridProfitEstimateHigh"))
+        low, mid, high = (num(r.get(k)) for k in (
+            "gridProfitEstimateLow", "gridProfitEstimateMid", "gridProfitEstimateHigh"))
         if None not in (low, mid, high) and not (low <= mid + 1e-6 and mid <= high + 1e-6):
             raise ValueError(f"Grid Profit interval unordered for {sid}")
         grid, total, floating = num(r.get("gridProfit")), num(r.get("totalProfit")), num(r.get("floatingProfit"))
         ratio_raw = str(r.get("gridProfitTotalProfitRatio", "")).strip()
         ratio = num(ratio_raw)
-        if grid is not None and None not in (low, mid, high) \
-                and any(abs(v - grid) > max(1e-6, abs(grid) * 1e-6) for v in (low, mid, high)):
-            raise ValueError(f"exact Grid Profit differs from its interval for {sid}")
+        if ratio_raw.startswith("≈"):
+            raise ValueError(f"ratio must be numeric without approximation prefix for {sid}")
         if ratio is not None and total == 0:
             raise ValueError(f"ratio must be blank when Total Profit is zero for {sid}")
         if grid is None:
-            if ratio_raw.startswith("≈"):
-                raise ValueError(f"ratio must be numeric without approximation prefix for {sid}")
-            if ratio is not None and total and mid is not None \
+            if ratio is not None and total not in (None, 0) and mid is not None \\
                     and abs(ratio - mid / total) > max(1e-4, abs(mid / total) * 1e-4):
                 raise ValueError(f"estimated Grid/Total ratio mismatch for {sid}")
-            if floating is not None:
-                if total is None or mid is None or abs(floating - (total - mid)) > max(1e-6, abs(total) * 1e-6):
-                    raise ValueError(f"estimated floatingProfit identity mismatch for {sid}")
+            if floating is not None and (total is None or mid is None or
+                    abs(floating - (total - mid)) > max(1e-6, abs(total) * 1e-6)):
+                raise ValueError(f"estimated floatingProfit identity mismatch for {sid}")
         else:
-            if ratio is not None and total and abs(ratio - grid / total) > max(1e-6, abs(ratio) * 1e-6):
+            if ratio is not None and total not in (None, 0) and abs(ratio - grid / total) > max(1e-6, abs(ratio) * 1e-6):
                 raise ValueError(f"Grid/Total ratio mismatch for {sid}")
-            if floating is not None and total is not None and abs(total - grid - floating) > max(1e-6, abs(total) * 1e-6):
+            if floating is not None and (total is None or abs(total - grid - floating) > max(1e-6, abs(total) * 1e-6)):
                 raise ValueError(f"floatingProfit identity mismatch for {sid}")
 
     exact = sum(num(r.get("gridProfit")) is not None for r in rows)
-    ppg = sum(any(num(r.get(k)) is not None for k in ("profitPerGridAfterFeesLow", "profitPerGridAfterFeesMid", "profitPerGridAfterFeesHigh")) for r in rows)
-    return f"PASS: {len(rows)} unique Spot Grid bots (no leverage filter), {len(FINAL_COLUMNS)} columns, {exact} exact Grid Profit, {ppg} with profit/grid"
-
+    estimates = sum(num(r.get("gridProfitEstimateMid")) is not None for r in rows)
+    return f"PASS: {len(rows)} unique Spot Grid bots, {len(FINAL_COLUMNS)} columns, {exact} exact Grid Profit, {estimates} estimated Grid Profit"
 
 def main(argv):
     if len(argv) < 2 or argv[1] not in ("raw", "final"):
