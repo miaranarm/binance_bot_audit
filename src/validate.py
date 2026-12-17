@@ -153,8 +153,8 @@ def check_final(path):
         if runtime is not None and days is not None and abs(days - runtime / 86400) > 1e-7:
             raise ValueError(f"runtime/day mismatch for {sid}")
         trades, per_day = num(r.get("matchedTrades")), num(r.get("Trades / J"))
-        if runtime and runtime > 0 and trades is not None and per_day is not None \\
-                and abs(per_day - trades / (runtime / 86400)) > max(1e-6, abs(per_day) * 1e-6):
+        if (runtime and runtime > 0 and trades is not None and per_day is not None
+                and abs(per_day - trades / (runtime / 86400)) > max(1e-6, abs(per_day) * 1e-6)):
             raise ValueError(f"Trades / J mismatch for {sid}")
 
         low, mid, high = (num(r.get(k)) for k in (
@@ -169,8 +169,8 @@ def check_final(path):
         if ratio is not None and total == 0:
             raise ValueError(f"ratio must be blank when Total Profit is zero for {sid}")
         if grid is None:
-            if ratio is not None and total not in (None, 0) and mid is not None \\
-                    and abs(ratio - mid / total) > max(1e-4, abs(mid / total) * 1e-4):
+            if (ratio is not None and total not in (None, 0) and mid is not None
+                    and abs(ratio - mid / total) > max(1e-4, abs(mid / total) * 1e-4)):
                 raise ValueError(f"estimated Grid/Total ratio mismatch for {sid}")
             if floating is not None and (total is None or mid is None or
                     abs(floating - (total - mid)) > max(1e-6, abs(total) * 1e-6)):
