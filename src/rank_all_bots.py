@@ -16,6 +16,7 @@ donnent les classements globaux de chaque axe.
 Entrées : results/current_multicriteria.csv et results/bot_indicators.csv (jointure sur strategyId).
 """
 from pathlib import Path
+import re
 
 import numpy as np
 import pandas as pd
@@ -40,6 +41,17 @@ TIER_HIGH, TIER_MID = 0.80, 0.50   # probabilité >= 80 % : ELEVEE ; >= 50 % : M
 
 def num(s):
     return pd.to_numeric(s, errors="coerce")
+
+
+def parse_price_range(value):
+    """Convertit la colonne contractuelle priceRange en bornes numériques internes."""
+    if pd.isna(value):
+        return (np.nan, np.nan)
+    numbers = re.findall(r"(?:\\d+(?:\\.\\d*)?|\\.\\d+)", str(value).replace(",", "."))
+    if len(numbers) != 2:
+        return (np.nan, np.nan)
+    low, high = sorted((float(numbers[0]), float(numbers[1])))
+    return low, high
 
 
 def score(df):
@@ -134,6 +146,10 @@ def main():
     ind = pd.read_csv(INDICATORS)
     keep = ["strategyId", "gridStepPct", "volOverStep", "exitRisk96hPct", "rangePositionPct", "trendScore", "hurst"]
     d = cur.merge(ind[keep], on="strategyId", how="left")
+    # Les bornes sont dérivées de priceRange : ne pas modifier le CSV principal à 27 colonnes.
+    bounds = d["priceRange"].map(parse_price_range)
+    d["priceRangeLow"] = bounds.map(lambda pair: pair[0])
+    d["priceRangeHigh"] = bounds.map(lambda pair: pair[1])
     for c in ["gridCount", "currentPrice", "priceRangeLow", "priceRangeHigh", "profitPerGridAfterFeesMid",
               "Trades / J", "runningTime en J", "roi (fourni par Binance)", "gridProfitTotalProfitRatio"]:
         d[c] = num(d[c])
