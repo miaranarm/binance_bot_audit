@@ -191,7 +191,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(float(rows[1]["gridProfit"]), 3.0)                  # exact conservé
             self.assertEqual(float(rows[1]["gridProfitTotalProfitRatio"]), 0.75)
             self.assertEqual(float(rows[1]["floatingProfit"]), 1.0)
-            self.assertTrue(rows[0]["profitPerGridAfterFeesMid"])
+            self.assertTrue(rows[0]["profitPerGridAfterFees"])
             summary = (Path(tmp) / "current_multicriteria_summary.txt").read_text(encoding="utf-8")
             self.assertGreater(summary.count("\n"), 2)
 
@@ -218,7 +218,7 @@ class FidelityTests(unittest.TestCase):
         high = audit_all.grid_metrics(item, {})["qty"]
         self.assertGreater(high, low)           # ROI 40 % => capital 100 ; plancher 1000 appliqué
 
-    def test_geometric_niveau_uses_log_scale(self):
+    def test_removed_niveau_is_not_reintroduced(self):
         import pandas as pd
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "c.csv"
@@ -227,7 +227,11 @@ class FidelityTests(unittest.TestCase):
                     "strategyParams": {"lowerLimit": 50, "upperLimit": 200, "gridCount": 20, "type": "2"}}
             audit_all.write_csv(raw, audit_all.build_current([item], {"SOLUSDT": 100.0}))
             build.main(str(raw), str(raw))
-            self.assertAlmostEqual(float(pd.read_csv(raw)["Niveau"][0]), 0.0, places=6)   # 100 = moyenne géométrique de 50 et 200
+            columns = pd.read_csv(raw).columns.tolist()
+            self.assertNotIn("Niveau", columns)
+            self.assertNotIn("rank", columns)
+            self.assertNotIn("score", columns)
+            self.assertEqual(columns, validate.FINAL_COLUMNS)
             self.assertIn("PASS", validate.check_final(raw))
 
 
