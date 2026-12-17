@@ -95,6 +95,14 @@ class ValidatedIndicatorTests(unittest.TestCase):
                          "exitRisk96hPct|gridCount|distToLowATR")
 
 
+class PriceRangeParsingTests(unittest.TestCase):
+    def test_parses_decimal_and_scientific_price_ranges(self):
+        self.assertEqual(bi.parse_price_range("0.7006 - 0.7818"), (0.7006, 0.7818))
+        self.assertEqual(bi.parse_price_range("1.2e-5 - 3.4e-5"), (1.2e-5, 3.4e-5))
+        self.assertEqual(bi.parse_price_range("0.8 - 0.2"), (0.2, 0.8))
+        self.assertTrue(np.isnan(bi.parse_price_range("not available")[0]))
+
+
 class GeometryTests(unittest.TestCase):
     def test_grid_step_and_exit_risk(self):
         row = {"priceRangeLow": 100.0, "priceRangeHigh": 200.0, "gridCount": 10,
