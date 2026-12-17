@@ -85,6 +85,8 @@ jobs:
         run: python src/audit_all.py
       - name: Validate raw CSV
         run: python src/validate.py raw
+      - name: Compact hourly history and retain one bot snapshot every 3 hours
+        run: python src/compact_history.py
       - name: Build final current_multicriteria.csv (27 columns; Spot Grid only)
         run: python src/build_multicriteria.py results/current_multicriteria.csv results/current_multicriteria.csv
       - name: Validate final CSV
