@@ -15,12 +15,11 @@ import pandas as pd
 COLUMNS = [
     "strategyId", "category", "strategyType", "symbol", "leverage",
     "minInvestment", "runningTime", "runningTime en J",
-    "pnl", "roi (fourni par Binance)", "roi (calculé)", "matchedTrades",
+    "roi (fourni par Binance)", "roi (calculé)", "pnl", "matchedTrades",
     "Trades / J", "mdd7d", "gridProfit", "gridMode", "gridCount",
     "qtyPerOrderEstimate", "gridProfitEstimateLow", "gridProfitEstimateMid",
     "gridProfitEstimateHigh", "totalProfit", "gridProfitTotalProfitRatio",
-    "floatingProfit", "currentPrice", "priceRangeLow", "priceRangeHigh", "Niveau",
-    "profitPerGridAfterFeesLow", "profitPerGridAfterFeesMid", "profitPerGridAfterFeesHigh",
+    "floatingProfit", "currentPrice", "priceRange", "profitPerGridAfterFees",
 ]
 
 
@@ -161,10 +160,8 @@ def main(src, dst):
         "gridCount": col("gridCount"), "qtyPerOrderEstimate": qty, "gridProfitEstimateLow": low,
         "gridProfitEstimateMid": mid, "gridProfitEstimateHigh": high, "totalProfit": total,
         "gridProfitTotalProfitRatio": ratio_txt, "floatingProfit": floating,
-        "floatingProfitSource": floating_source, "currentPrice": price,
-        "priceRangeLow": range_low, "priceRangeHigh": range_high, "Niveau": level,
-        "profitPerGridAfterFeesLow": ppg_low, "profitPerGridAfterFeesMid": ppg_mid,
-        "profitPerGridAfterFeesHigh": ppg_high,
+        "currentPrice": price, "priceRange": df.get("priceRange"),
+        "profitPerGridAfterFees": df.get("profitPerGridAfterFees"),
     })[COLUMNS]
     out = out.assign(_k=pd.to_numeric(out.strategyId, errors="coerce")) \
              .sort_values(["_k", "strategyId"], kind="stable").drop(columns="_k").reset_index(drop=True)
