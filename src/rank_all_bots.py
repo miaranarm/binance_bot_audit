@@ -47,7 +47,7 @@ def parse_price_range(value):
     """Convertit la colonne contractuelle priceRange en bornes numériques internes."""
     if pd.isna(value):
         return (np.nan, np.nan)
-    numbers = re.findall(r"(?:\\d+(?:\\.\\d*)?|\\.\\d+)", str(value).replace(",", "."))
+    numbers = re.findall(r"(?:\d+(?:\.\d*)?|\.\d+)", str(value).replace(",", "."))
     if len(numbers) != 2:
         return (np.nan, np.nan)
     low, high = sorted((float(numbers[0]), float(numbers[1])))
