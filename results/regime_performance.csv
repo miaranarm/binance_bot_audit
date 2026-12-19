@@ -1,1 +1,5 @@
 regime,nObs,nSymbols,nSlices,medianPnlPct24h,meanPnlPct24hClipped,winRate,medianPnlPct24hCalm,medianTrades24h,exitedRangeRate,tStatVsZero
+MIXED,1859.0,212.0,5,-0.6458,-2.1945,0.3507,-0.0246,6.0,0.0688,-2.0884
+RANGE,1765.0,223.0,5,-0.501,-2.0855,0.3859,-0.0432,6.0,0.07,-1.9081
+TREND,1697.0,241.0,5,-1.0338,-2.951,0.2748,-0.1081,7.0,0.0543,-1.9378
+RANGE_minus_TREND,,,5,0.8808,,,,,,0.8822
