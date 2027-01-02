@@ -1,15 +1,15 @@
 {
-  "scan_utc": "2027-01-01T23:42:21.176383+00:00",
-  "raw_rows": 4463,
-  "spot_grid_bots": 4463,
+  "scan_utc": "2027-01-02T06:20:26.055661+00:00",
+  "raw_rows": 4213,
+  "spot_grid_bots": 4213,
   "collection_complete": true,
   "incomplete_categories": [],
   "collection": {
     "Spot Grid": {
-      "collected": 4463,
-      "unique_collected": 4463,
+      "collected": 4213,
+      "unique_collected": 4213,
       "duplicate_rows": 0,
-      "expected": 4463,
+      "expected": 4213,
       "complete": true,
       "unsupported_response_schema": false
     }
@@ -17,7 +17,7 @@
   "grid_profit_exact": 0,
   "detail_capture": {
     "budget_s": 900,
-    "candidates": 4463,
+    "candidates": 4213,
     "visited": 25,
     "pending": 0,
     "captured": 0,
@@ -26,22 +26,22 @@
     "endpoints_with_profit_fields": [],
     "unparsed_page_samples": [
       {
-        "strategyId": "10289151",
-        "url": "https://www.binance.com/en/trading-bots/spot/grid/detail?symbol=BTCUSDT&strategyId=10289151",
+        "strategyId": "8062873",
+        "url": "https://www.binance.com/en/trading-bots/spot/grid/detail?symbol=TRXUSDT&strategyId=8062873",
         "login_prompt": true,
-        "text_start": "Buy Crypto\nMarkets\nTrade\nFutures\nTradFi\n\nNew\n\nEarn\nSquare\nInstitutional\nLog In\nSign Up\nTrading Bots\nMarketplace\nMy Bots\nBot Preferences\nBots List\nAll\nSpot\nFutures\nSpot Grid\nBuy low and sell high. 24/7 availability\nFutures Grid\nAutomate your longs and shorts\nPosition Snowball\nCompounding growth with floating profits.\nFutures DCA\nAuto-scale positions, turn losses to gains.\nArbitrage Bot\nDelta neutral strategy to earn Funding Fee effortlessly\nRebalancing Bot\nSmart strategy for a multi-coin portfolio\nSpot DCA\nLower average entry cost, profit from reversals\nSpot TWAP\nEnhance execution of large orde"
+        "text_start": "Markets\nTrade\nSquare\nTrading Bots\nMarketplace\nMy Bots\nBot Preferences\nBots List\nAll\nSpot\nFutures\nSpot Grid\nBuy low and sell high. 24/7 availability\nFutures Grid\nAutomate your longs and shorts\nPosition Snowball\nCompounding growth with floating profits.\nFutures DCA\nAuto-scale positions, turn losses to gains.\nArbitrage Bot\nDelta neutral strategy to earn Funding Fee effortlessly\nRebalancing Bot\nSmart strategy for a multi-coin portfolio\nSpot DCA\nLower average entry cost, profit from reversals\nSpot TWAP\nEnhance execution of large orders in smaller blocks.\nFutures TWAP\nReduce execution costs by split"
       },
       {
-        "strategyId": "10264414",
-        "url": "https://www.binance.com/en/trading-bots/spot/grid/detail?symbol=PEPEUSDT&strategyId=10264414",
+        "strategyId": "9257770",
+        "url": "https://www.binance.com/en/trading-bots/spot/grid/detail?symbol=UNIUSDT&strategyId=9257770",
         "login_prompt": true,
-        "text_start": "Buy Crypto\nMarkets\nTrade\nFutures\nTradFi\n\nNew\n\nEarn\nSquare\nInstitutional\nLog In\nSign Up\nTrading Bots\nMarketplace\nMy Bots\nBot Preferences\nBots List\nAll\nSpot\nFutures\nSpot Grid\nBuy low and sell high. 24/7 availability\nFutures Grid\nAutomate your longs and shorts\nPosition Snowball\nCompounding growth with floating profits.\nFutures DCA\nAuto-scale positions, turn losses to gains.\nArbitrage Bot\nDelta neutral strategy to earn Funding Fee effortlessly\nRebalancing Bot\nSmart strategy for a multi-coin portfolio\nSpot DCA\nLower average entry cost, profit from reversals\nSpot TWAP\nEnhance execution of large orde"
+        "text_start": "Markets\nTrade\nSquare\nDiscover Our Trading Bots\nLearn More\nTrading Bots\nMarketplace\nMy Bots\nBot Preferences\nBots List\nAll\nSpot\nFutures\nSpot Grid\nBuy low and sell high. 24/7 availability\nFutures Grid\nAutomate your longs and shorts\nPosition Snowball\nCompounding growth with floating profits.\nFutures DCA\nAuto-scale positions, turn losses to gains.\nArbitrage Bot\nDelta neutral strategy to earn Funding Fee effortlessly\nRebalancing Bot\nSmart strategy for a multi-coin portfolio\nSpot DCA\nLower average entry cost, profit from reversals\nSpot TWAP\nEnhance execution of large orders in smaller blocks.\nFutures"
       },
       {
-        "strategyId": "10285668",
-        "url": "https://www.binance.com/en/trading-bots/spot/grid/detail?symbol=ETHUSDT&strategyId=10285668",
+        "strategyId": "10284977",
+        "url": "https://www.binance.com/en/trading-bots/spot/grid/detail?symbol=BNBUSDC&strategyId=10284977",
         "login_prompt": true,
-        "text_start": "Buy Crypto\nMarkets\nTrade\nFutures\nTradFi\n\nNew\n\nEarn\nSquare\nInstitutional\nLog In\nSign Up\nDiscover Our Trading Bots\nLearn More\nTrading Bots\nMarketplace\nMy Bots\nBot Preferences\nBots List\nAll\nSpot\nFutures\nSpot Grid\nBuy low and sell high. 24/7 availability\nFutures Grid\nAutomate your longs and shorts\nPosition Snowball\nCompounding growth with floating profits.\nFutures DCA\nAuto-scale positions, turn losses to gains.\nArbitrage Bot\nDelta neutral strategy to earn Funding Fee effortlessly\nRebalancing Bot\nSmart strategy for a multi-coin portfolio\nSpot DCA\nLower average entry cost, profit from reversals\nSpot"
+        "text_start": "Buy Crypto\nMarkets\nTrade\nFutures\nTradFi\n\nNew\n\nEarn\nSquare\nInstitutional\nLog In\nSign Up\nTrading Bots\nMarketplace\nMy Bots\nBot Preferences\nBots List\nAll\nSpot\nFutures\nSpot Grid\nBuy low and sell high. 24/7 availability\nFutures Grid\nAutomate your longs and shorts\nPosition Snowball\nCompounding growth with floating profits.\nFutures DCA\nAuto-scale positions, turn losses to gains.\nArbitrage Bot\nDelta neutral strategy to earn Funding Fee effortlessly\nRebalancing Bot\nSmart strategy for a multi-coin portfolio\nSpot DCA\nLower average entry cost, profit from reversals\nSpot TWAP\nEnhance execution of large orde"
       }
     ]
   },
@@ -65,7 +65,7 @@
     "unresolved_quote_assets": []
   },
   "endpoint_errors": [],
-  "snapshot": "results/history/2027/01/01/20270101T234221Z.csv.gz",
+  "snapshot": "results/history/2027/01/02/20270102T062026Z.csv.gz",
   "old_snapshots_removed": 0,
   "profit_per_grid_fee_reference": "0.10% par ordre (Spot) ; les frais réels varient selon paire / VIP / BNB.",
   "strategy_type_probe_max": 100,
@@ -75,7 +75,7 @@
     "Tout strategyType dont la réponse BAPI ne contient pas une liste reconnue reste incomplet, jamais supposé vide."
   ],
   "validation": {
-    "reconstructed": 4463,
+    "reconstructed": 4213,
     "exact": 0,
     "unavailable": 0,
     "unknownSource": 0,
@@ -85,22 +85,22 @@
     "sourceErrors": 0,
     "negativeEstimateRows": 1,
     "ratiosOver100Percent": 0,
-    "estimatedRatiosOver100Percent": 2081,
-    "estimatedRatioOver100PositiveTotal": 2081,
+    "estimatedRatiosOver100Percent": 2139,
+    "estimatedRatioOver100PositiveTotal": 2139,
     "estimatedRatioOver100NegativeTotal": 0,
-    "estimatedRatioOver100PositiveGridProfit": 2081,
+    "estimatedRatioOver100PositiveGridProfit": 2139,
     "estimatedRatioOver100NegativeGridProfit": 0,
-    "estimatedRatioOver100ImpliedFloatingNegative": 2081,
+    "estimatedRatioOver100ImpliedFloatingNegative": 2139,
     "estimatedRatioOver100ImpliedFloatingNonNegative": 0,
     "estimatedRatioOver100Examples": [
       {
         "strategyId": "10271858",
         "symbol": "BTCUSDT",
         "category": "Spot Grid",
-        "totalProfit": 135198.98470378,
-        "estimatedGridProfitMid": 200153.68583110409,
-        "estimatedRatio": 1.4804377878253994,
-        "impliedFloatingProfit": -64954.70112732408,
+        "totalProfit": 127286.12255295,
+        "estimatedGridProfitMid": 225373.3798267778,
+        "estimatedRatio": 1.7706044877989295,
+        "impliedFloatingProfit": -98087.2572738278,
         "confidence": "MEDIUM",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
       },
@@ -108,10 +108,10 @@
         "strategyId": "8202794",
         "symbol": "ETHBTC",
         "category": "Spot Grid",
-        "totalProfit": 61634.6113409,
-        "estimatedGridProfitMid": 168249.62747182036,
-        "estimatedRatio": 2.729791326844498,
-        "impliedFloatingProfit": -106615.01613092035,
+        "totalProfit": 52068.72937221,
+        "estimatedGridProfitMid": 167159.58973218434,
+        "estimatedRatio": 3.210364296337148,
+        "impliedFloatingProfit": -115090.86035997434,
         "confidence": "MEDIUM",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
       },
@@ -119,10 +119,10 @@
         "strategyId": "8202825",
         "symbol": "ETHBTC",
         "category": "Spot Grid",
-        "totalProfit": 59855.37447178,
-        "estimatedGridProfitMid": 168053.17364627446,
-        "estimatedRatio": 2.8076538678328116,
-        "impliedFloatingProfit": -108197.79917449446,
+        "totalProfit": 50700.5500505,
+        "estimatedGridProfitMid": 167407.79783436115,
+        "estimatedRatio": 3.3018931287257347,
+        "impliedFloatingProfit": -116707.24778386115,
         "confidence": "MEDIUM",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
       },
@@ -130,10 +130,10 @@
         "strategyId": "10291409",
         "symbol": "BTCUSDC",
         "category": "Spot Grid",
-        "totalProfit": 29451.67398269,
-        "estimatedGridProfitMid": 41302.17334502598,
-        "estimatedRatio": 1.402370994915298,
-        "impliedFloatingProfit": -11850.499362335977,
+        "totalProfit": 27231.92731581,
+        "estimatedGridProfitMid": 46337.32668847804,
+        "estimatedRatio": 1.7015808742106933,
+        "impliedFloatingProfit": -19105.39937266804,
         "confidence": "MEDIUM",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
       },
@@ -141,21 +141,10 @@
         "strategyId": "10267943",
         "symbol": "ETHUSDT",
         "category": "Spot Grid",
-        "totalProfit": 24133.56812627,
-        "estimatedGridProfitMid": 38311.41648973008,
-        "estimatedRatio": 1.587474189033288,
-        "impliedFloatingProfit": -14177.848363460078,
-        "confidence": "MEDIUM",
-        "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
-      },
-      {
-        "strategyId": "10271749",
-        "symbol": "BTCUSDT",
-        "category": "Spot Grid",
-        "totalProfit": 13256.94884085,
-        "estimatedGridProfitMid": 13925.151805974436,
-        "estimatedRatio": 1.0504039785584323,
-        "impliedFloatingProfit": -668.2029651244357,
+        "totalProfit": 22147.20723506,
+        "estimatedGridProfitMid": 52254.254440927936,
+        "estimatedRatio": 2.3594060364508245,
+        "impliedFloatingProfit": -30107.047205867937,
         "confidence": "MEDIUM",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
       },
@@ -163,21 +152,21 @@
         "strategyId": "8205304",
         "symbol": "LINKETH",
         "category": "Spot Grid",
-        "totalProfit": 9426.91231285,
-        "estimatedGridProfitMid": 167116.33008909892,
-        "estimatedRatio": 17.727578717508546,
-        "impliedFloatingProfit": -157689.4177762489,
+        "totalProfit": 15918.56572038,
+        "estimatedGridProfitMid": 164652.6909820004,
+        "estimatedRatio": 10.343437585661448,
+        "impliedFloatingProfit": -148734.12526162041,
         "confidence": "MEDIUM",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
       },
       {
-        "strategyId": "10282038",
+        "strategyId": "10271749",
         "symbol": "BTCUSDT",
         "category": "Spot Grid",
-        "totalProfit": 6397.30038139,
-        "estimatedGridProfitMid": 22745.027224632046,
-        "estimatedRatio": 3.555410230665146,
-        "impliedFloatingProfit": -16347.726843242046,
+        "totalProfit": 12594.06196125,
+        "estimatedGridProfitMid": 15001.727801110163,
+        "estimatedRatio": 1.1911746859169172,
+        "impliedFloatingProfit": -2407.665839860163,
         "confidence": "MEDIUM",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
       },
@@ -185,10 +174,10 @@
         "strategyId": "10256283",
         "symbol": "HYPEUSDT",
         "category": "Spot Grid",
-        "totalProfit": 5999.98024671,
-        "estimatedGridProfitMid": 6612.6876225685555,
-        "estimatedRatio": 1.1021182321716017,
-        "impliedFloatingProfit": -612.7073758585557,
+        "totalProfit": 5723.39171094,
+        "estimatedGridProfitMid": 6945.832750361618,
+        "estimatedRatio": 1.213586820745639,
+        "impliedFloatingProfit": -1222.4410394216184,
         "confidence": "LOW",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE_FEASIBILITY_CLAMPED"
       },
@@ -196,15 +185,26 @@
         "strategyId": "10250088",
         "symbol": "HYPEUSDT",
         "category": "Spot Grid",
-        "totalProfit": 5794.92683184,
-        "estimatedGridProfitMid": 6366.163177119176,
-        "estimatedRatio": 1.0985752472560206,
-        "impliedFloatingProfit": -571.236345279176,
+        "totalProfit": 5514.18592551,
+        "estimatedGridProfitMid": 6651.3023534552085,
+        "estimatedRatio": 1.2062165554999922,
+        "impliedFloatingProfit": -1137.1164279452087,
         "confidence": "LOW",
         "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE_FEASIBILITY_CLAMPED"
+      },
+      {
+        "strategyId": "10282038",
+        "symbol": "BTCUSDT",
+        "category": "Spot Grid",
+        "totalProfit": 5279.64880971,
+        "estimatedGridProfitMid": 55581.93346433102,
+        "estimatedRatio": 10.527581562263801,
+        "impliedFloatingProfit": -50302.28465462102,
+        "confidence": "MEDIUM",
+        "method": "BINANCE_FORMULA_RECONSTRUCTION_ROUNDED_ROI_AND_GRID_RANGE"
       }
     ],
-    "rows": 4463,
+    "rows": 4213,
     "status": "PASS",
     "examples": []
   }
